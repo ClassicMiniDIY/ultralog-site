@@ -37,6 +37,8 @@ export interface DocPage {
   name: string
   title: string
   html: string
+  /** Meta description: the first paragraph as plain text, at most 160 characters. Empty if none. */
+  description: string
   /** The page's h2 sections, for "On this page". */
   toc: { id: string; text: string }[]
   editUrl: string

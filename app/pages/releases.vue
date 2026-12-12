@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { data: releases } = await useReleases('all', (all) => all)
 
-useSeoMeta({
+usePageSeo({
   title: 'Releases',
   description: 'Release notes for every UltraLog version, from the GitHub releases.',
 })

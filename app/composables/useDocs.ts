@@ -10,12 +10,11 @@ export function useDocPage(slug: string) {
   const page = useFetch<DocPage>(`/api/docs/${id}.json`, { key: `doc:${id}` })
   const nav = useFetch<DocNavGroup[]>('/api/docs-nav.json', { key: 'docs-nav' })
   const title = () => (slug ? (page.data.value?.title ?? 'Docs') : 'Docs')
-  useSeoMeta({
+  usePageSeo({
     title,
     description: () =>
-      slug
-        ? `${title()}: UltraLog documentation.`
-        : 'UltraLog documentation: install, user guide, supported ECU formats, tuning table generators and more.',
+      (slug && page.data.value?.description) ||
+      'UltraLog documentation: install, user guide, supported ECU formats, tuning table generators and more.',
   })
   return { page, nav }
 }

@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path'
 // Relative, not #shared: nuxt.config.ts imports this file, and the config's tsconfig has no #shared alias.
 import type { DocNavGroup, DocPage } from '../../shared/types/site'
 import { createMarkdown, type Heading } from './markdown'
+import { descriptionFromHtml } from './text'
 
 // The GitHub wiki, cloned into .wiki/ by scripts/sync-wiki.ts before every dev run and build.
 // WIKI_DIR points at another checkout (e.g. ../UltraLog.wiki to preview unpushed edits).
@@ -110,6 +111,7 @@ export function renderWikiPage(file: WikiFile): DocPage | null {
     name: file.name,
     title: titleOf(md, file.name),
     html,
+    description: descriptionFromHtml(html),
     toc: headings.filter((h) => h.level === 2).map(({ id, text }) => ({ id, text })),
     editUrl: `${WIKI_BASE}/${file.name}/_edit`,
     sourceUrl: `${WIKI_BASE}/${file.name}`,

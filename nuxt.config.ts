@@ -44,7 +44,13 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Read only at build time by the prerendered server routes.
     githubToken: process.env.GITHUB_TOKEN ?? '',
-    public: { siteUrl: SITE_URL },
+    public: {
+      siteUrl: SITE_URL,
+      // PostHog project shared with the app (UltraLog src/analytics.rs). A project key is public by
+      // design: it can only write events. Set POSTHOG_KEY='' to build a site that sends nothing.
+      posthogKey: process.env.POSTHOG_KEY ?? 'phc_jrZkZhkhoHXknLz7djnuBR8s4tl9mZnR00UAWVl2GHO',
+      posthogHost: process.env.POSTHOG_HOST ?? 'https://us.i.posthog.com',
+    },
   },
 
   nitro: {

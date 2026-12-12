@@ -13,8 +13,9 @@ import { LINKS } from '~/data/content'
         <NuxtLink to="/ecus" class="ul-nav__link ul-nav__link--wide">ECUs</NuxtLink>
         <NuxtLink to="/docs" class="ul-nav__link">Docs</NuxtLink>
         <NuxtLink to="/releases" class="ul-nav__link">Releases</NuxtLink>
-        <a :href="LINKS.repo" class="ul-nav__link">GitHub</a>
+        <a :href="LINKS.repo" class="ul-nav__link ul-nav__link--narrow-hide">GitHub</a>
       </div>
+      <NuxtLink to="/download" class="ul-btn ul-btn--primary ul-btn--sm ul-nav__cta">Download</NuxtLink>
     </nav>
   </header>
 </template>

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { buildSearchIndex, htmlToText } from '../server/utils/search-index'
+import { buildSearchIndex } from '../server/utils/search-index'
+import { descriptionFromHtml, htmlToText } from '../server/utils/text'
 import { fold, prepare, queryTerms, search, snippet } from '../shared/utils/search'
 import type { SearchEntry } from '../shared/types/site'
 
@@ -132,5 +133,21 @@ describe('buildSearchIndex', () => {
     for (const e of index) expect(e.text).not.toMatch(/<(?:\/|img|a |p>|code|strong|em>|h\d)/i)
     // The fixture's alt text is literally `logo <b>`: kept as text, rendered with {{ }} (escaped).
     expect(index.some((e) => e.text.includes('logo <b>'))).toBe(true)
+  })
+})
+
+describe('descriptionFromHtml', () => {
+  it('uses the first non-empty paragraph as plain text', () => {
+    expect(descriptionFromHtml('<h2 id="a">A</h2><p></p><p>Open <code>.csv</code> &amp; <strong>.mlg</strong> logs.</p><p>Second.</p>')).toBe(
+      'Open .csv & .mlg logs.',
+    )
+  })
+  it('cuts long text at a word boundary with an ellipsis', () => {
+    const d = descriptionFromHtml(`<p>${'word '.repeat(60)}</p>`)
+    expect(d.length).toBeLessThanOrEqual(160)
+    expect(d.endsWith('word…')).toBe(true)
+  })
+  it('is empty without a paragraph', () => {
+    expect(descriptionFromHtml('<ul><li>x</li></ul>')).toBe('')
   })
 })
