@@ -106,5 +106,18 @@ UI follows `design/` (the Night Drive handoff): `design/design-system/README.md`
   no loop). `public/favicon.ico` exists because browsers and crawlers request it unasked
   (`bun scripts/favicon.ts` rebuilds it from the SVG). Trailing-slash 307s come from
   `html_handling` and cannot be changed to 301.
+- **Download-click analytics** (`app/utils/track.ts`, `useDownloadClick`): every build link sends one
+  `site_download_clicked` event to PostHog's capture API (`/i/v0/e/`, the app's project, key in
+  `nuxt.config.ts` public runtime config; `POSTHOG_KEY=''` builds a site that sends nothing). No SDK,
+  no cookie, no storage: a random id held in module memory per page load,
+  `$process_person_profile: false`, and nothing at all under Do Not Track or Global Privacy Control.
+  The body is `text/plain` so the request needs no CORS preflight, and `keepalive` so it survives the
+  download starting; never `preventDefault` the link. The property set is pinned by
+  `DOWNLOAD_EVENT_KEYS` and `test/track.test.ts`: a new key is a privacy decision, and the wiki's
+  Privacy page must list it.
+- **SEO head tags come from `usePageSeo`**: title, description, `og:title`/`og:description`/`og:url`
+  and one `rel=canonical` per page, canonical = sitemap `<loc>` (no trailing slash except `/`).
+  `error.vue` does not call it. Docs descriptions are the page's first paragraph
+  (`descriptionFromHtml`); ECU descriptions are `ecuDescription` (under 160 characters, tested).
 - `RELEASES_FIXTURE=<file>` builds from a saved API response (offline, or previewing a release
   that does not exist yet; the "New in 3.0" section only shows when the latest tag is 3.x).

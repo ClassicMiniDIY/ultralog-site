@@ -81,7 +81,10 @@ a { color: inherit; }
 .ul-nav__links { display: flex; gap: var(--space-6); margin-left: auto; }
 .ul-nav__link { font: 500 13px/18px var(--font-ui); color: var(--ink-muted); text-decoration: none; padding: var(--space-1) 0; }
 .ul-nav__link:hover, .ul-nav__link.router-link-active { color: var(--ink); }
-@media (max-width: 640px) { .ul-nav__links { gap: var(--space-4); } .ul-nav__link--wide { display: none; } }
+/* Download is the one action on every page, so it stays at every width; GitHub (also in the footer) gives way first. */
+.ul-nav__cta { flex: none; }
+@media (max-width: 640px) { .ul-nav__row { gap: var(--space-4); } .ul-nav__links { gap: var(--space-4); } .ul-nav__link--wide { display: none; } }
+@media (max-width: 400px) { .ul-nav__link--narrow-hide { display: none; } }
 
 /* Hero */
 .ul-hero { position: relative; overflow: hidden; padding: 64px 0 120px; }
@@ -95,6 +98,11 @@ a { color: inherit; }
 .ul-hero__title em { font-style: inherit; color: var(--magenta); }
 .ul-hero__lede { position: relative; max-width: 460px; color: var(--ink-muted); font-size: 16px; line-height: 24px; margin: 0 0 24px; }
 .ul-hero__cta { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.ul-hero__alt { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
+.ul-hero__alt:hover { color: var(--ink); }
+/* Empty until a download click; `display: contents` keeps the live region mounted without an empty flex row. */
+.ul-hero__next { display: contents; }
+.ul-hero__next .ul-next__panel { flex-basis: 100%; max-width: 560px; }
 .ul-hero--page { padding: 48px 0 96px; }
 .ul-hero--page .ul-hero__title { font-size: 44px; line-height: 44px; max-width: 640px; }
 .ul-hero--page .ul-hero__sun { transform: scale(.75); transform-origin: top right; }
@@ -164,6 +172,15 @@ a { color: inherit; }
 .ul-dl__alt { font-size: 12px; line-height: 16px; color: var(--ink-subtle); }
 .ul-dl__alt a { color: var(--ink-muted); }
 .ul-dl__alt a:hover { color: var(--ink); }
+.ul-dl__next .ul-next__panel { margin-top: var(--space-3); }
+
+/* Install steps, and the panel that shows them after a download click */
+.ul-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: var(--space-1); }
+.ul-steps__note { margin: var(--space-2) 0 0; font-size: 13px; line-height: 20px; color: var(--ink-subtle); }
+.ul-steps__note a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 2px; }
+.ul-next__panel { padding: var(--space-4); background: var(--bg-panel); border: 1px solid var(--line); border-left: 2px solid var(--cyan); border-radius: var(--radius-lg); color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+.ul-next__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-2); }
+.ul-next__title { margin: 0; color: var(--ink); font-weight: 600; }
 
 /* Release card */
 .ul-release { padding: var(--space-4) var(--space-6); background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); }

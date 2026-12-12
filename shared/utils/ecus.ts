@@ -194,3 +194,14 @@ export const ECU_COUNT = ECUS.length
 export function findEcu(slug: string): EcuFormat | undefined {
   return ECUS.find((e) => e.slug === slug)
 }
+
+/**
+ * The ECU page's meta description: the search phrase first ("Open Haltech .csv logs free"), then
+ * the format's own summary. Kept under 160 characters (`test/ecus.test.ts`), so the summary is
+ * dropped rather than cut mid-sentence when it does not fit.
+ */
+export function ecuDescription(ecu: EcuFormat): string {
+  const lead = `Open ${ecu.name} ${ecu.extensions.join(' / ')} logs free in UltraLog on macOS, Windows and Linux.`
+  const full = `${lead} ${ecu.summary}`
+  return full.length <= 160 ? full : lead
+}

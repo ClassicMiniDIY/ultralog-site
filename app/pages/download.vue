@@ -14,8 +14,9 @@ const { data } = await useReleases('download', (all) => {
   }
 })
 const latest = computed(() => data.value?.latest ?? null)
+const { onDownload } = useDownloadClick()
 
-useSeoMeta({
+usePageSeo({
   title: 'Download',
   description: 'Download UltraLog for macOS (Apple Silicon and Intel), Windows and Linux, with SHA-256 checksums for every build.',
 })
@@ -53,7 +54,7 @@ useSeoMeta({
             </thead>
             <tbody>
               <tr v-for="a in latest.assets" :key="a.name">
-                <td><a :href="a.url" class="ul-mono">{{ a.name }}</a></td>
+                <td><a :href="a.url" class="ul-mono" @click="onDownload(a, latest.tag, 'table')">{{ a.name }}</a></td>
                 <td class="ul-mono">{{ formatSize(a.size) }}</td>
                 <td class="ul-mono ul-sha">{{ a.sha256 ?? 'not recorded' }}</td>
               </tr>
@@ -66,21 +67,12 @@ useSeoMeta({
     <section class="ul-section" aria-labelledby="install-title">
       <div class="ul-wrap ul-prose">
         <h2 id="install-title" class="ul-section__title">Install</h2>
-        <h3>macOS</h3>
-        <ol>
-          <li>Open the <code>.dmg</code> and drag UltraLog to Applications.</li>
-          <li>Launch it from Applications. The app is signed and notarized by Apple.</li>
-        </ol>
-        <h3>Windows</h3>
-        <ol>
-          <li>Extract <code>ultralog-windows.zip</code>.</li>
-          <li>Run <code>ultralog.exe</code> (releases up to 3.1.0 named it <code>ultralog-windows.exe</code>).</li>
-        </ol>
-        <h3>Linux</h3>
-        <ol>
-          <li>Extract: <code>tar -xzf ultralog-linux.tar.gz</code></li>
-          <li>Run: <code>./ultralog-linux</code></li>
-        </ol>
+        <h3 id="install-macos">macOS</h3>
+        <InstallSteps platform="macos" />
+        <h3 id="install-windows">Windows</h3>
+        <InstallSteps platform="windows" />
+        <h3 id="install-linux">Linux</h3>
+        <InstallSteps platform="linux" />
         <p>UltraLog checks for updates on launch and installs them in one click.</p>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ECUS } from '#shared/utils/ecus'
+import { ECUS, ecuDescription } from '#shared/utils/ecus'
 import adaptersData from '../data/openecu/adapters.json'
 import { getAdapter } from '../server/utils/ecus'
 
@@ -84,5 +84,13 @@ describe('openecu adapter data', () => {
         expect(c.unit, `${ref}: ${c.name}`).not.toBe('count')
       }
     }
+  })
+})
+
+describe('ecuDescription', () => {
+  it.each(ECUS.map((e) => [e.slug, e] as const))('%s leads with the search phrase and fits 160 characters', (_, ecu) => {
+    const d = ecuDescription(ecu)
+    expect(d.startsWith(`Open ${ecu.name} `)).toBe(true)
+    expect(d.length).toBeLessThanOrEqual(160)
   })
 })

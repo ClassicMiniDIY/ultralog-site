@@ -19,6 +19,7 @@ const { intensity, cvd, highContrast } = useTheme()
           <li><a :href="LINKS.repo">GitHub</a></li>
           <li><a :href="LINKS.issues">Report an issue</a></li>
           <li><a :href="LINKS.discussions">Discussions</a></li>
+          <li><NuxtLink to="/docs/privacy">Privacy</NuxtLink></li>
         </ul>
         <p class="ul-caption ul-footer__legal">
           Free and open source under the <a :href="LINKS.license">AGPL-3.0 license</a>. © 2024–2026 Cole Gentry.

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { EcuDetail } from '#shared/types/site'
-import { findEcu } from '#shared/utils/ecus'
+import { ecuDescription, findEcu } from '#shared/utils/ecus'
 import { LINKS } from '~/data/content'
 
 const route = useRoute()
@@ -12,10 +12,7 @@ const { data } = await useFetch<EcuDetail>(`/api/ecus/${slug}.json`, { key: `ecu
 
 const sampleUrl = ecu.sample ? `${LINKS.exampleLogs}/${ecu.sample.split('/').map(encodeURIComponent).join('/')}` : null
 
-useSeoMeta({
-  title: `${ecu.name} logs`,
-  description: `Open ${ecu.name} logs (${ecu.extensions.join(', ')}) in UltraLog, the free ECU log viewer. ${ecu.summary}`,
-})
+usePageSeo({ title: `${ecu.name} log viewer`, description: ecuDescription(ecu) })
 </script>
 
 <template>

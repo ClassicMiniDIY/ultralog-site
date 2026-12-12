@@ -9,16 +9,11 @@ const showWhatsNew = computed(() => Number(latest.value?.tag.replace(/^v/, '').s
 
 const description = `Free, open-source ECU log viewer for Haltech, ECUMaster, Speeduino, rusEFI, AiM, Link and ${ECU_COUNT - 6} more formats. Stacked plots, histograms, lambda delay and accel enrichment tables. macOS, Windows and Linux.`
 
+usePageSeo({ title: 'Free ECU log viewer', description, ogTitle: 'UltraLog · Free ECU log viewer' })
 useSeoMeta({
-  title: 'Free ECU log viewer',
   titleTemplate: 'UltraLog · %s',
-  description,
-  ogTitle: 'UltraLog · Free ECU log viewer',
-  ogDescription: description,
-  ogUrl: 'https://ultralog.co/',
   ogImageAlt: 'UltraLog: a striped synthwave sun over a neon grid floor.',
 })
-useHead({ link: [{ rel: 'canonical', href: 'https://ultralog.co/' }] })
 </script>
 
 <template>

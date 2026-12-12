@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ECU_COUNT } from '#shared/utils/ecus'
 
-useSeoMeta({
-  title: 'Supported ECUs',
+usePageSeo({
+  title: 'Supported ECU log formats',
   description: `UltraLog opens ${ECU_COUNT} ECU and logger formats: Haltech, ECUMaster, RomRaider, Speeduino, rusEFI, AiM, Link, Emerald, MegaSquirt and more.`,
 })
 </script>
