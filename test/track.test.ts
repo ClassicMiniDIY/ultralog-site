@@ -45,13 +45,13 @@ describe('capture', () => {
     fetchMock.mockClear()
     nav.doNotTrack = null
     nav.globalPrivacyControl = undefined
-    vi.stubGlobal('window', {})
+    vi.stubGlobal('window', { location: { hostname: 'ultralog.co' } })
     vi.stubGlobal('navigator', nav)
     vi.stubGlobal('fetch', fetchMock)
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  const config = { key: 'phc_test', host: 'https://ph.example.test/' }
+  const config = { key: 'phc_test', host: 'https://ph.example.test/', siteUrl: 'https://ultralog.co' }
 
   it('posts one text/plain keepalive request with no credentials', () => {
     capture(config, 'site_download_clicked', { a: 1 })
@@ -72,7 +72,8 @@ describe('capture', () => {
   })
 
   it.each([
-    ['no key', { key: '', host: config.host }, () => {}],
+    ['no key', { ...config, key: '' }, () => {}],
+    ['off the production hostname', config, () => vi.stubGlobal('window', { location: { hostname: 'localhost' } })],
     ['Do Not Track', config, () => (nav.doNotTrack = '1')],
     ['Global Privacy Control', config, () => (nav.globalPrivacyControl = true)],
   ])('sends nothing with %s', (_, cfg, setup) => {
@@ -85,6 +86,16 @@ describe('capture', () => {
     vi.stubGlobal('window', undefined)
     capture(config, 'e', {})
     expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('still sends without crypto.randomUUID (non-secure context)', async () => {
+    vi.resetModules() // a fresh module has no page id yet, so the fallback path runs
+    const fresh = await import('../app/utils/track')
+    vi.stubGlobal('crypto', {})
+    expect(() => fresh.capture(config, 'e', {})).not.toThrow()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string)
+    expect(body.distinct_id).toMatch(/^[a-z0-9]+-[a-z0-9]+$/)
   })
 
   it('never throws when fetch throws', () => {

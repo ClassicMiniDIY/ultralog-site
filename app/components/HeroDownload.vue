@@ -5,7 +5,7 @@ import type { Release } from '#shared/types/site'
 // it becomes "Download for macOS" pointing at that build.
 const props = defineProps<{ release: Release | null }>()
 const visitor = useVisitor()
-const { started, onDownload } = useDownloadClick()
+const { started, onDownload, close } = useDownloadClick()
 
 const build = computed(() => {
   const p = visitor.value?.platform
@@ -27,7 +27,7 @@ const caption = computed(() => {
 </script>
 
 <template>
-  <a v-if="build" :href="build.primary.url" class="ul-btn ul-btn--primary ul-btn--lg" @click="onDownload(build.primary, version, 'hero')">
+  <a v-if="build" :href="build.primary.url" class="ul-btn ul-btn--primary ul-btn--lg" @click="onDownload(build.primary, version, 'hero', $event)">
     <UlIcon name="download" />Download for {{ build.os }}
   </a>
   <NuxtLink v-else to="/download" class="ul-btn ul-btn--primary ul-btn--lg">
@@ -36,8 +36,8 @@ const caption = computed(() => {
   <NuxtLink to="/docs" class="ul-btn ul-btn--lg">View docs</NuxtLink>
   <span v-if="caption" class="ul-caption ul-mono">
     {{ caption }}<template v-if="intelAlternate">
-      · <a :href="intelAlternate.url" class="ul-hero__alt" @click="onDownload(intelAlternate, version, 'hero-alt')">Intel Mac? Get the Intel build</a>
+      · <a :href="intelAlternate.url" class="ul-hero__alt" @click="onDownload(intelAlternate, version, 'hero-alt', $event)">Intel Mac? Get the Intel build</a>
     </template>
   </span>
-  <DownloadNextSteps class="ul-hero__next" :platform="started" @close="started = null" />
+  <DownloadNextSteps class="ul-hero__next" :platform="started" @close="close" />
 </template>

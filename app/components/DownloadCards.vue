@@ -7,7 +7,7 @@ const props = defineProps<{ release: Release | null }>()
 const visitor = useVisitor()
 const builds = computed(() => platformBuilds(props.release, visitor.value))
 const version = computed(() => props.release?.tag ?? '')
-const { started, onDownload } = useDownloadClick()
+const { started, onDownload, close } = useDownloadClick()
 </script>
 
 <template>
@@ -28,18 +28,18 @@ const { started, onDownload } = useDownloadClick()
         class="ul-btn ul-btn--block"
         :class="{ 'ul-btn--primary': b.forVisitor }"
         :aria-label="`Download ${b.os} ${archLabel(b.primary)} ${b.primary.kind}`"
-        @click="onDownload(b.primary, version, 'card')"
+        @click="onDownload(b.primary, version, 'card', $event)"
       >
         <UlIcon name="download" />Download
       </a>
       <span v-if="b.alternate" class="ul-dl__alt">
         {{ archLabel(b.alternate) }}:
-        <a :href="b.alternate.url" @click="onDownload(b.alternate, version, 'card-alt')">{{ b.alternate.name }}</a>
+        <a :href="b.alternate.url" @click="onDownload(b.alternate, version, 'card-alt', $event)">{{ b.alternate.name }}</a>
         <span class="ul-mono"> · {{ formatSize(b.alternate.size) }}</span>
       </span>
     </div>
   </div>
-  <DownloadNextSteps class="ul-dl__next" :platform="started" @close="started = null" />
+  <DownloadNextSteps class="ul-dl__next" :platform="started" @close="close" />
   </template>
   <p v-else class="ul-section__lede">
     No builds found for the latest release. Get them from

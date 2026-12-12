@@ -49,31 +49,36 @@ export function downloadProperties(click: DownloadClick): DownloadProperties {
 
 let pageId: string | null = null
 function anonymousId(): string {
-  pageId ??= crypto.randomUUID()
+  // randomUUID is missing in non-secure contexts (http://<LAN IP> in dev) and older browsers.
+  pageId ??= typeof crypto?.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`
   return pageId
 }
 
 export interface CaptureConfig {
   key: string
   host: string
+  /** The production origin (`https://ultralog.co`). Events are sent only from its hostname, so dev, preview and fork builds do not count as downloads. */
+  siteUrl: string
 }
 
 /**
- * Send one event. Does nothing when the key is empty, during prerender, or when the browser
- * says Do Not Track / Global Privacy Control. Never throws: a failed beacon must not stop a download.
+ * Send one event. Does nothing when the key is empty, during prerender, off the production
+ * hostname, or when the browser says Do Not Track / Global Privacy Control. Never throws: a failed
+ * beacon must not stop a download or the next-steps panel.
  */
 export function capture(config: CaptureConfig, event: string, properties: Record<string, unknown>): void {
-  if (!config.key || !config.host || typeof window === 'undefined') return
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
-  if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return
-  const body = JSON.stringify({
-    api_key: config.key,
-    event,
-    distinct_id: anonymousId(),
-    timestamp: new Date().toISOString(),
-    properties,
-  })
   try {
+    if (!config.key || !config.host || typeof window === 'undefined') return
+    if (window.location?.hostname !== new URL(config.siteUrl).hostname) return
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
+    if (nav.doNotTrack === '1' || nav.globalPrivacyControl === true) return
+    const body = JSON.stringify({
+      api_key: config.key,
+      event,
+      distinct_id: anonymousId(),
+      timestamp: new Date().toISOString(),
+      properties,
+    })
     // text/plain keeps this a CORS "simple" request (no preflight); PostHog parses the JSON body.
     // keepalive lets the request finish while the browser starts the download.
     void fetch(`${config.host.replace(/\/$/, '')}/i/v0/e/`, {
@@ -84,6 +89,6 @@ export function capture(config: CaptureConfig, event: string, properties: Record
       headers: { 'content-type': 'text/plain' },
     }).catch(() => {})
   } catch {
-    // fetch itself unavailable or refused.
+    // No fetch, a bad config URL, or a refused request: drop the event.
   }
 }
