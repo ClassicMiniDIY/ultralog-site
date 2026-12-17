@@ -152,6 +152,15 @@ export const ECUS: EcuFormat[] = [
     sample: 'torque/trackLog_synthetic_two_sessions.csv',
   },
   {
+    slug: 'tactrix',
+    name: 'Tactrix OpenPort 2.0',
+    maker: 'Tactrix',
+    extensions: ['.csv'],
+    summary: 'Standalone logs from the OpenPort 2.0 SD card, such as Mazda MZR ECUs.',
+    wikiSection: 'Tactrix OpenPort 2.0',
+    sample: 'tactrix/log0105_issue132_excerpt.csv',
+  },
+  {
     slug: 'woolich',
     name: 'Woolich Racing Tuned',
     maker: 'Woolich Racing',

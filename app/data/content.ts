@@ -14,14 +14,14 @@ export const FEATURES: Feature[] = [
     body: 'AFR drift, Butterworth filters, VE and correlation. Run one, chart it in a click.',
   },
   {
-    icon: 'timer',
-    title: 'Lambda delay tables',
-    body: 'Mine your logs for injector-to-wideband delay, binned by RPM and load.',
+    icon: 'grid',
+    title: 'Tables for your tune',
+    body: 'Fuel correction, lambda delay, accel enrichment and knock maps, mined from your logs. Paste back into your tune.',
   },
   {
-    icon: 'grid',
-    title: 'Heatmap histograms',
-    body: 'Average any channel over RPM × MAP. Copy straight into your tune.',
+    icon: 'timer',
+    title: 'Virtual dyno',
+    body: 'Finds every full-throttle pull and estimates wheel power and torque over RPM. Compare runs on one chart.',
   },
 ]
 
@@ -33,15 +33,15 @@ export interface Mode {
   image?: { name: string; alt: string; width: number; height: number }
 }
 
-// The five tools in the app's ActiveTool::ALL order.
+// The nine tools in the app's ActiveTool::ALL order (UltraLog src/state.rs).
 export const MODES: Mode[] = [
   {
     id: 'log-viewer',
     name: 'Log Viewer',
-    body: 'Stack up to 10 plot panels on one synchronized timeline, or overlay a second log to compare two pulls. Min/max legend, playback from 0.25x to 8x, and the GPS track map beside the chart.',
+    body: 'Stacked plots on one synchronized timeline, built for you from the channels your log has. Compare up to three logs, Shift+drag for range statistics, find every place a formula is true, and mark it with a note.',
     image: {
       name: 'chart-night',
-      alt: 'UltraLog Log Viewer in Night Drive: RPM, MAP, TPS and ignition timing from a Haltech log, with min/max channel cards, the cursor legend and the playback bar.',
+      alt: 'UltraLog Log Viewer with the Overview starter view of a Haltech log: Engine, Throttle, Load and Lambda plots stacked on one timeline, with min/max channel cards and the playback bar.',
       width: 760,
       height: 448,
     },
@@ -90,6 +90,44 @@ export const MODES: Mode[] = [
       height: 448,
     },
   },
+  {
+    id: 'fuel-correction',
+    name: 'Fuel Correction',
+    body: 'Suggests the fuel change per cell that would have put measured lambda on target, from steady-state samples only. Uses the tune in the log for its axes, flags lean-out risks, and copies a corrected table ready to paste.',
+    image: {
+      name: 'fuel-correction',
+      alt: 'UltraLog Fuel Correction from a Speeduino MLG log with its own tune: channel roles on the left, suggested correction in percent per RPM and MAP cell on the right, rich cells in blue and lean cells in orange, with a confidence badge on each cell.',
+      width: 760,
+      height: 448,
+    },
+  },
+  {
+    id: 'pulls',
+    name: 'Pulls',
+    body: 'A virtual dyno. Finds the full-throttle pulls in every open log, draws them over RPM, and estimates wheel power and torque from your car\'s weight. Overlay boost, AFR or timing below the curve.',
+    image: {
+      name: 'pulls',
+      alt: 'UltraLog Pulls tool: the pulls found in three open logs, and the estimated wheel power and torque of one pull over RPM, with the car settings on the left.',
+      width: 760,
+      height: 448,
+    },
+  },
+  {
+    id: 'health',
+    name: 'Health',
+    body: 'Checks every log when it opens: lean under load, injector duty, fuel pressure, knock, coolant, battery voltage, sync errors and warning lamps. Each finding shows its worst value and steps you through its places.',
+    image: {
+      name: 'health',
+      alt: 'UltraLog Health report for a Haltech log: three things to check (lean under load, low fuel pressure, the warning lamp) and three notes, each with its worst value, places and a Show in the Log Viewer button, and the list of checks that found nothing.',
+      width: 760,
+      height: 448,
+    },
+  },
+  {
+    id: 'knock-map',
+    name: 'Knock Map',
+    body: 'Knock events over RPM × load: the knocks counted and the worst timing taken out per cell, across several logs. Per-cylinder channels read as one. Click a cell to step through its events on the chart.',
+  },
 ]
 
 export interface NewsItem {
@@ -97,39 +135,55 @@ export interface NewsItem {
   body: string
 }
 
-// "What's New" in 3.0.0, from the current ultralog.co (UltraLog repo docs/index.html on release/3.0.0).
-export const WHATS_NEW_3: NewsItem[] = [
+// "What's New" in 4.0.0, from the release notes (UltraLog repo .github/release-notes/v4.0.0.md).
+export const WHATS_NEW_4: NewsItem[] = [
   {
-    title: 'The Night Drive look',
-    body: 'An indigo-black interface with one cyan accent, a sunset redline and mono numbers. One slider takes it from quiet Stealth greys to full Ultra glow, and never touches your data colours.',
+    title: 'Pulls: a virtual dyno',
+    body: 'Finds every full-throttle pull in your logs, draws them over RPM and estimates wheel power and torque. Best for comparing two runs on the same road.',
   },
   {
-    title: 'Compare two logs',
-    body: 'Overlay a second log on the same chart, before and after a tune change. Channels pair by name on a shared scale, and Align at cursor lines the two pulls up.',
+    title: 'Health report',
+    body: 'Every log is checked when it opens: lean under load, injector duty, fuel pressure, knock, coolant, battery and sync errors. Evidence with values and places, not a verdict.',
   },
   {
-    title: 'A new export sheet',
-    body: 'Charts, scatter plots, histograms and tuning tables export on one clean sheet, PDF or PNG, on light Paper or dark Graphite. PDFs carry real, selectable text.',
+    title: 'Knock Map',
+    body: 'Knock events over RPM × load, with the knocks counted and the worst timing taken out per cell. Per-cylinder channels are read as one.',
   },
   {
-    title: 'Lambda delay and accel enrichment tables',
-    body: 'Measures how long the wideband takes to respond, binned by RPM and load, and the lean or rich excursion on every tip-in with a suggested correction. Runs across several logs at once.',
+    title: 'Tune tables',
+    body: 'TunerStudio writes the tune into Speeduino, rusEFI and MegaSquirt MLG logs. Histogram, Fuel Correction and Knock Map use it directly, or open an .msq.',
   },
   {
-    title: 'TunerStudio MSL, RaceChrono and Torque Pro',
-    body: 'Open .msl datalogs from TunerStudio and RealDash, RaceChrono CSV v3 sessions, and Torque Pro trackLogs, with the track map ready out of the box.',
+    title: 'Lap timing',
+    body: 'A start/finish line on the Track Map, lap and sector times, the theoretical best, and the time gained or lost against your best lap at every point of the track.',
   },
   {
-    title: 'GPS track map',
-    body: 'Logs with GPS draw the track beside your chart: lap detection, any channel painted onto the racing line, and opt-in satellite backgrounds.',
+    title: 'Compare three logs',
+    body: 'Overlay logs A, B and C on one chart: B dashed, C dotted, each channel in one colour. Every log has its own offset and Align at cursor.',
   },
   {
-    title: 'Color blind mode and High contrast',
-    body: 'Okabe-Ito series and cividis heatmaps with direct labels, or true black grounds and white text. Both meet WCAG AAA.',
+    title: 'Range statistics and Find',
+    body: 'Shift+drag for min, mean, max and change of every channel. Type a condition such as RPM > 4000 && TPS > 80 and step through every place it is true.',
   },
   {
-    title: 'MCP server for AI',
-    body: 'Claude Desktop can drive UltraLog: load files, select channels, compute formulas and query data with 23 tools.',
+    title: 'Markers and notes',
+    body: 'Mark a point or a range with a note. Markers come back when you open the log again, even after a rename, and show in PDF and PNG exports.',
+  },
+  {
+    title: 'Starter views and Same scale',
+    body: 'One click builds Overview, Fuel, Boost, Ignition and knock, Temperatures and Track plots. Same scale puts a value and its target on one range.',
+  },
+  {
+    title: 'Frequency view',
+    body: 'The spectrum of one channel over a range, with its three largest peaks, so boost hunting, idle hunting or lambda cycling has a number.',
+  },
+  {
+    title: 'New formula functions',
+    body: 'smooth and rate over windows in seconds, and wheel power estimates with accel_hp, aero_hp and roll_hp.',
+  },
+  {
+    title: 'More for Claude over MCP',
+    body: 'Claude can read the Health report, list pulls and their power curves, read laps, and list, add and delete markers.',
   },
 ]
 
