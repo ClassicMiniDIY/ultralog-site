@@ -69,6 +69,8 @@ a { color: inherit; }
 .ul-modenav__item:hover { color: var(--ink); }
 .ul-modenav__item[aria-selected="true"] { color: var(--cyan); }
 .ul-modenav__item[aria-selected="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); border-radius: 2px 2px 0 0; }
+/* Nine tabs: tighter on desktop so all of them fit the 1024px column without a hidden scroll. */
+@media (min-width: 900px) { .ul-modenav { gap: 0; } .ul-modenav__item { padding: 0 10px; } .ul-modenav__item[aria-selected="true"]::after { left: 6px; right: 6px; } }
 
 /* ---------- Website ---------- */
 .ul-site { background: var(--bg-void); color: var(--ink); }

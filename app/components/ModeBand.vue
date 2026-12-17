@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { MODES } from '~/data/content'
 
-// The five tools as a tab list in the app's mode-nav style, one screenshot each.
+// The nine tools as a tab list in the app's mode-nav style, one screenshot each.
 // WAI-ARIA tabs: arrow keys move between tabs, Home/End jump to the ends. Every panel is in the
 // prerendered HTML (inactive ones `hidden`), so each panel works without a client-side fetch.
 const active = ref(0)
@@ -68,7 +68,7 @@ const srcset = (name: string) => `/screenshots/${name}-760.webp 760w, /screensho
           loading="lazy"
           decoding="async"
         />
-        <div v-else class="ul-shot__empty">A screenshot of {{ m.name }} follows with the 3.0 release.</div>
+        <div v-else class="ul-shot__empty">{{ m.name }}</div>
       </figure>
     </div>
   </div>
