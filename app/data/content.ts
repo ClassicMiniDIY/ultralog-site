@@ -16,7 +16,7 @@ export const FEATURES: Feature[] = [
   {
     icon: 'grid',
     title: 'Tables for your tune',
-    body: 'Fuel correction, lambda delay, accel enrichment and knock maps, mined from your logs. Paste back into your tune.',
+    body: 'Fuel correction, lambda delay and accel enrichment tables to paste into your tune, and knock maps. All mined from your logs.',
   },
   {
     icon: 'timer',
@@ -93,7 +93,7 @@ export const MODES: Mode[] = [
   {
     id: 'fuel-correction',
     name: 'Fuel Correction',
-    body: 'Suggests the fuel change per cell that would have put measured lambda on target, from steady-state samples only. Uses the tune in the log for its axes, flags lean-out risks, and copies a corrected table ready to paste.',
+    body: 'Suggests the fuel change per cell that would have put measured lambda on target, from steady-state samples only. Takes its axes from a pasted fuel table or the tune in the log, flags lean-out risks, and copies a corrected table ready to paste.',
     image: {
       name: 'fuel-correction',
       alt: 'UltraLog Fuel Correction from a Speeduino MLG log with its own tune: channel roles on the left, suggested correction in percent per RPM and MAP cell on the right, rich cells in blue and lean cells in orange, with a confidence badge on each cell.',
@@ -107,7 +107,7 @@ export const MODES: Mode[] = [
     body: 'A virtual dyno. Finds the full-throttle pulls in every open log, draws them over RPM, and estimates wheel power and torque from your car\'s weight. Overlay boost, AFR or timing below the curve.',
     image: {
       name: 'pulls',
-      alt: 'UltraLog Pulls tool: the pulls found in three open logs, and the estimated wheel power and torque of one pull over RPM, with the car settings on the left.',
+      alt: 'UltraLog Pulls tool: three open logs, two with a pull, and the estimated wheel power and torque of one pull over RPM, with the car settings on the left.',
       width: 760,
       height: 448,
     },
@@ -118,7 +118,7 @@ export const MODES: Mode[] = [
     body: 'Checks every log when it opens: lean under load, injector duty, fuel pressure, knock, coolant, battery voltage, sync errors and warning lamps. Each finding shows its worst value and steps you through its places.',
     image: {
       name: 'health',
-      alt: 'UltraLog Health report for a Haltech log: three things to check (lean under load, low fuel pressure, the warning lamp) and three notes, each with its worst value, places and a Show in the Log Viewer button, and the list of checks that found nothing.',
+      alt: 'UltraLog Health report for a Haltech log: three things to check (lean under load, low fuel pressure, the warning lamp), each with its worst value, places and a Show in the Log Viewer button, three notes, and the list of checks that found nothing.',
       width: 760,
       height: 448,
     },
@@ -171,7 +171,7 @@ export const WHATS_NEW_4: NewsItem[] = [
   },
   {
     title: 'Starter views and Same scale',
-    body: 'One click builds Overview, Fuel, Boost, Ignition and knock, Temperatures and Track plots. Same scale puts a value and its target on one range.',
+    body: 'One click builds Overview, Fuel, Boost, Ignition and knock, Temperatures and pressures, and Track plots. Same scale puts a value and its target on one range.',
   },
   {
     title: 'Frequency view',

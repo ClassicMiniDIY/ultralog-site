@@ -120,4 +120,4 @@ UI follows `design/` (the Night Drive handoff): `design/design-system/README.md`
   `error.vue` does not call it. Docs descriptions are the page's first paragraph
   (`descriptionFromHtml`); ECU descriptions are `ecuDescription` (under 160 characters, tested).
 - `RELEASES_FIXTURE=<file>` builds from a saved API response (offline, or previewing a release
-  that does not exist yet; the "New in 3.0" section only shows when the latest tag is 3.x).
+  that does not exist yet; the "New in 4.0" section only shows when the latest tag is 4.x).

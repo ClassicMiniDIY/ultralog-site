@@ -7,7 +7,7 @@ const { data: latest } = await useReleases('latest', (all) => latestStable(all))
 // The 4.0 copy is shown once 4.0 is the release people download.
 const showWhatsNew = computed(() => Number(latest.value?.tag.replace(/^v/, '').split('.')[0]) >= 4)
 
-const description = `Free, open-source ECU log viewer for Haltech, ECUMaster, Speeduino, rusEFI, AiM, Link and ${ECU_COUNT - 6} more formats. Stacked plots, a virtual dyno, a health report, fuel correction, lambda delay and knock tables. macOS, Windows and Linux.`
+const description = `Free, open-source ECU log viewer for Haltech, ECUMaster, Speeduino, rusEFI, AiM, Link and ${ECU_COUNT - 6} more formats. A virtual dyno, a health report and tuning tables. macOS, Windows and Linux.`
 
 usePageSeo({ title: 'Free ECU log viewer', description, ogTitle: 'UltraLog · Free ECU log viewer' })
 useSeoMeta({
@@ -38,7 +38,7 @@ useSeoMeta({
       <div class="ul-wrap">
         <div class="ul-section__head">
           <h2 id="modes-title" class="ul-section__title">Nine tools, one log</h2>
-          <p class="ul-section__lede">Every view reads the same log, one keystroke apart.</p>
+          <p class="ul-section__lede">Every view is one keystroke away.</p>
         </div>
         <ModeBand />
       </div>

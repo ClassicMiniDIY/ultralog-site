@@ -68,7 +68,7 @@ const srcset = (name: string) => `/screenshots/${name}-760.webp 760w, /screensho
           loading="lazy"
           decoding="async"
         />
-        <div v-else class="ul-shot__empty">A screenshot of {{ m.name }} follows soon.</div>
+        <div v-else class="ul-shot__empty">{{ m.name }}</div>
       </figure>
     </div>
   </div>
