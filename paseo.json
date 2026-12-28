@@ -1,0 +1,23 @@
+{
+  "worktree": {
+    "setup": [
+      "bun install",
+      "bun run sync:wiki"
+    ]
+  },
+  "scripts": {
+    "dev": {
+      "type": "service",
+      "command": "bun run dev",
+      "port": 3000
+    },
+    "verify": {
+      "type": "script",
+      "command": "bun run typecheck && bun run test"
+    },
+    "generate": {
+      "type": "script",
+      "command": "bun run generate"
+    }
+  }
+}
