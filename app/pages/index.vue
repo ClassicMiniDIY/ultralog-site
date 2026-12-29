@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ECU_COUNT } from '#shared/utils/ecus'
-import { FEATURES, LINKS, WHATS_NEW_4 } from '~/data/content'
+import { FEATURES, LINKS, WHATS_NEW } from '~/data/content'
 
 const { data: latest } = await useReleases('latest', (all) => latestStable(all))
 
-// The 4.0 copy is shown once 4.0 is the release people download.
-const showWhatsNew = computed(() => Number(latest.value?.tag.replace(/^v/, '').split('.')[0]) >= 4)
+// The 4.2 copy is shown once 4.2 or later is the release people download.
+const showWhatsNew = computed(() => {
+  const [major = 0, minor = 0] = (latest.value?.tag ?? '').replace(/^v/, '').split('.').map(Number)
+  return major > 4 || (major === 4 && minor >= 2)
+})
 
 const description = `Free, open-source ECU log viewer for Haltech, ECUMaster, Speeduino, rusEFI, AiM, Link and ${ECU_COUNT - 6} more formats. A virtual dyno, a health report and tuning tables. macOS, Windows and Linux.`
 
@@ -47,11 +50,11 @@ useSeoMeta({
     <section v-if="showWhatsNew" class="ul-section" aria-labelledby="new-title">
       <div class="ul-wrap">
         <div class="ul-section__head">
-          <h2 id="new-title" class="ul-section__title">New in 4.0</h2>
+          <h2 id="new-title" class="ul-section__title">New in 4.2</h2>
           <NuxtLink to="/releases" class="ul-btn ul-btn--ghost ul-section__more">All releases<UlIcon name="arrow" /></NuxtLink>
         </div>
         <ul class="ul-news">
-          <li v-for="n in WHATS_NEW_4" :key="n.title" class="ul-news__card">
+          <li v-for="n in WHATS_NEW" :key="n.title" class="ul-news__card">
             <h3>{{ n.title }}</h3>
             <p>{{ n.body }}</p>
           </li>

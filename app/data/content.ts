@@ -135,55 +135,55 @@ export interface NewsItem {
   body: string
 }
 
-// "What's New" in 4.0.0, from the release notes (UltraLog repo .github/release-notes/v4.0.0.md).
-export const WHATS_NEW_4: NewsItem[] = [
+// "What's New" in 4.2.0, from the release notes (UltraLog repo .github/release-notes/v4.2.0.md).
+export const WHATS_NEW: NewsItem[] = [
   {
-    title: 'Pulls: a virtual dyno',
-    body: 'Finds every full-throttle pull in your logs, draws them over RPM and estimates wheel power and torque. Best for comparing two runs on the same road.',
+    title: 'A log opens ready to read',
+    body: 'A log you open starts on the Overview view: engine speed, throttle, load and lambda, when the log has them. The start screen lists your recent files.',
   },
   {
-    title: 'Health report',
-    body: 'Every log is checked when it opens: lean under load, injector duty, fuel pressure, knock, coolant, battery and sync errors. Evidence with values and places, not a verdict.',
+    title: 'Tools in three groups',
+    body: 'View, Check and Tune. The same nine tools on the same keys, and the ? key lists every shortcut for your platform.',
   },
   {
-    title: 'Knock Map',
-    body: 'Knock events over RPM × load, with the knocks counted and the worst timing taken out per cell. Per-cylinder channels are read as one.',
+    title: 'One channel list',
+    body: 'Search, favourites and computed channels in one list at the top of the Channels panel. Enter adds the first match.',
   },
   {
-    title: 'Tune tables',
-    body: 'TunerStudio writes the tune into Speeduino, rusEFI and MegaSquirt MLG logs. Histogram, Fuel Correction and Knock Map use it directly, or open an .msq.',
+    title: 'Follow',
+    body: 'The view goes with the cursor in playback, scrubbing and jumps. Pan away and it pauses. One button brings it back.',
   },
   {
-    title: 'Lap timing',
-    body: 'A start/finish line on the Track Map, lap and sector times, the theoretical best, and the time gained or lost against your best lap at every point of the track.',
+    title: 'Chart toolbar and plot menu',
+    body: 'Select a range without Shift, zoom, fit. Right-click a plot to add a marker, set a range or open the Frequency view.',
   },
   {
-    title: 'Compare three logs',
-    body: 'Overlay logs A, B and C on one chart: B dashed, C dotted, each channel in one colour. Every log has its own offset and Align at cursor.',
+    title: 'Undo',
+    body: 'Cmd/Ctrl+Z brings back a deleted plot, the view before a layout or starter view, a deleted formula template and more.',
   },
   {
-    title: 'Range statistics and Find',
-    body: 'Shift+drag for min, mean, max and change of every channel. Type a condition such as RPM > 4000 && TPS > 80 and step through every place it is true.',
+    title: 'Messages that stay',
+    body: 'Messages queue. An error stays until you close it or newer messages replace it. A disabled button says why, and a failed load keeps a card with the reason and Retry.',
   },
   {
-    title: 'Markers and notes',
-    body: 'Mark a point or a range with a note. Markers come back when you open the log again, even after a rename, and show in PDF and PNG exports.',
+    title: 'Show in log',
+    body: 'Select a Histogram or Scatter Plot cell and step through the places where the log was in that cell.',
   },
   {
-    title: 'Starter views and Same scale',
-    body: 'One click builds Overview, Fuel, Boost, Ignition and knock, Temperatures and pressures, and Track plots. Same scale puts a value and its target on one range.',
+    title: 'Table tools in three steps',
+    body: 'Channels, table and axes, run. A table keeps its axes when you add a log, and the Run button says what it will do.',
   },
   {
-    title: 'Frequency view',
-    body: 'The spectrum of one channel over a range, with its three largest peaks, so boost hunting, idle hunting or lambda cycling has a number.',
+    title: 'Review bar',
+    body: 'After Show in the Log Viewer from Health or Pulls, a bar names the finding, counts "3 of 31" and steps to the next place.',
   },
   {
-    title: 'New formula functions',
-    body: 'smooth and rate over windows in seconds, and wheel power estimates with accel_hp, aero_hp and roll_hp.',
+    title: 'One picker, one Copy',
+    body: 'One searchable channel picker in every tool, with suggested channels first. One Copy button per table that says where each copy goes.',
   },
   {
-    title: 'More for Claude over MCP',
-    body: 'Claude can read the Health report, list pulls and their power curves, read laps, and list, add and delete markers.',
+    title: 'Nothing removed',
+    body: 'Every function is still there. If you used an older version, a What moved window opens once and shows where the controls went.',
   },
 ]
 

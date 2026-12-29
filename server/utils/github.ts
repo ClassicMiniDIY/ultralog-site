@@ -175,7 +175,7 @@ export function prepareReleases(list: GhRelease[]): Release[] {
 
 async function fetchAll(token: string): Promise<GhRelease[]> {
   // RELEASES_FIXTURE points at a saved API response, for offline builds and for previewing
-  // content (such as the 3.0 section) before the release exists.
+  // content (such as the What's New section) before the release exists.
   const fixture = process.env.RELEASES_FIXTURE
   if (fixture) return JSON.parse(await readFile(fixture, 'utf8')) as GhRelease[]
 
